@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('name', 100)->unique();
             $table->text('description')->nullable();
-            #$table->string('sku')->unique();
+            $table->string('slug', 120)->unique();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });

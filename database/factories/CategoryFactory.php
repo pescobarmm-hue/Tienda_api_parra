@@ -2,12 +2,9 @@
 
 namespace Database\Factories;
 
-use App\Models\Category;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
-/**
- * @extends Factory<Category>
- */
 class CategoryFactory extends Factory
 {
     /**
@@ -17,8 +14,17 @@ class CategoryFactory extends Factory
      */
     public function definition(): array
     {
+        $name = $this->faker->unique()->randomElement([
+            'Electrónica', 'Ropa', 'Hogar', 'Deportes',
+            'Juguetes', 'Libros', 'Alimentos', 'Herramientas',
+            'Belleza', 'Mascotas',
+        ]);
+
         return [
-            //
+            'name'        => $name,
+            'description' => $this->faker->sentence(10),
+            'slug'        => Str::slug($name),
+            'is_active'   => true,
         ];
     }
 }

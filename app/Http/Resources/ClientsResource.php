@@ -14,6 +14,20 @@ class ClientsResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id'          => $this->id,
+            'first_name'  => $this->first_name,
+            'last_name'   => $this->last_name,
+            'full_name'   => $this->full_name,
+            'email'       => $this->email,
+            'phone'       => $this->phone,
+            'address'     => $this->address,
+            'city'        => $this->city,
+            'document_id' => $this->document_id,
+            'is_active'   => $this->is_active,
+            'orders'      => OrdersResource::collection($this->whenLoaded('orders')),
+            'created_at'  => $this->created_at->format('Y-m-d H:i:s'),
+            'updated_at'  => $this->updated_at->format('Y-m-d H:i:s'),
+        ];
     }
 }
