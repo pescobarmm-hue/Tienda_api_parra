@@ -13,12 +13,15 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('categories_id')->constrained('categories')->onDelete('cascade');
-            $table->foreignId('orders_id')->constrained('orders')->onDelete('cascade');
-            $table->string('name');
+            $table->string('name', 150);
             $table->text('description')->nullable();
-            $table->decimal('price',10,2);
-            $table->unsignedInteger('stock');
+            $table->decimal('price', 10, 2);
+            $table->unsignedInteger('stock')->default(0);
+            $table->string('sku', 60)->unique()->nullable();
+            $table->boolean('is_active')->default(true);
+            $table->foreignId('category_id')
+                  ->constrained('categories')
+                  ->onDelete('cascade');
             $table->timestamps();
         });
     }

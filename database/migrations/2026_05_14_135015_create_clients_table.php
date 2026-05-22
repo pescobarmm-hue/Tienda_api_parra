@@ -13,13 +13,13 @@ return new class extends Migration
     {
         Schema::create('clients', function (Blueprint $table) {
             $table->id();
-            $table->string('first_name');
-            $table->string('last_name');
-            $table->string('email')->unique();
-            $table->string('phone')->unique();
-            $table->string('address');
-            $table->string('city');
-            $table->string('document_id')->unique();
+            $table->string('first_name', 100);
+            $table->string('last_name', 100);
+            $table->string('email', 150)->unique();
+            $table->string('phone', 20)->unique();
+            $table->string('address', 255)->nullable();
+            $table->string('city', 100)->nullable();
+            $table->string('document_id', 20)->unique();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });

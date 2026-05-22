@@ -18,7 +18,17 @@ class ClientFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'first_name'  => $this->faker->firstName(),
+            'last_name'   => $this->faker->lastName(),
+            'email'       => $this->faker->unique()->safeEmail(),
+            'phone'       => $this->faker->unique()->numerify('9########'),
+            'address'     => $this->faker->streetAddress(),
+            'city'        => $this->faker->randomElement([
+                'Lima', 'Arequipa', 'Cusco', 'Trujillo',
+                'Chiclayo', 'Piura', 'Ica', 'Tacna',
+            ]),
+            'document_id' => $this->faker->unique()->numerify('########'),
+            'is_active'   => true,
         ];
     }
 }

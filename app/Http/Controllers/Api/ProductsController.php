@@ -3,7 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\StoreProductsRequest;
+use App\Http\Requests\UpdateProductsRequest;
+use App\Http\Resources\ProductsResource;
+use App\Models\Product;
 
 class ProductsController extends Controller
 {
@@ -12,15 +15,17 @@ class ProductsController extends Controller
      */
     public function index()
     {
-        //
+        $products = Product::with('category')->get();
+        return ProductsResource::collection($products);
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreProductsRequest $request)
     {
-        //
+        $product = Product::create($request->validated());
+        return new ProductsResource($product->load('category'));
     }
 
     /**
@@ -28,15 +33,18 @@ class ProductsController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $product = Product::with('category')->findOrFail($id);
+        return new ProductsResource($product);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateProductsRequest $request, string $id)
     {
-        //
+        $product = Product::findOrFail($id);
+        $product->update($request->validated());
+        return new ProductsResource($product->load('category'));
     }
 
     /**
@@ -44,6 +52,8 @@ class ProductsController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $product = Product::findOrFail($id);
+        $product->delete();
+        return response()->json(null, 204);
     }
 }

@@ -3,7 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\StoreOrdersRequest;
+use App\Http\Requests\UpdateOrdersRequest;
+use App\Http\Resources\OrdersResource;
+use App\Models\Orders;
 
 class OrdersController extends Controller
 {
@@ -12,15 +15,18 @@ class OrdersController extends Controller
      */
     public function index()
     {
-        //
+        $orders = Orders::with(['client', 'product'])->get();
+        return OrdersResource::collection($orders);
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreOrdersRequest $request)
     {
-        //
+        $order = Orders::create($request->validated());
+        $order->load(['client', 'product']);
+        return new OrdersResource($order);
     }
 
     /**
@@ -28,15 +34,18 @@ class OrdersController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $order = Orders::with(['client', 'product'])->findOrFail($id);
+        return new OrdersResource($order);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateOrdersRequest $request, string $id)
     {
-        //
+        $order = Orders::findOrFail($id);
+        $order->update($request->validated());
+        return new OrdersResource($order->load(['client', 'product']));
     }
 
     /**
@@ -44,6 +53,8 @@ class OrdersController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $order = Orders::findOrFail($id);
+        $order->delete();
+        return response()->json(null, 204);
     }
 }

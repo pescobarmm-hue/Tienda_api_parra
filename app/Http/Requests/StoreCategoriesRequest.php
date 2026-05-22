@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
+//use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-
+use Illuminate\Support\Str;
 class StoreCategoriesRequest extends FormRequest
 {
     /**
@@ -12,7 +12,7 @@ class StoreCategoriesRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,29 @@ class StoreCategoriesRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name'        => 'required|string|max:100|unique:categories,name',
+            'description' => 'nullable|string|max:500',
+            'slug'        => 'nullable|string|max:120|unique:categories,slug',
+            'is_active'   => 'nullable|boolean',
+        ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if (!$this->slug && $this->name) {
+            $this->merge([
+                'slug' => Str::slug($this->name),
+            ]);
+        }
+    }
+
+    public function messages(): array
+    {
+        return [
+            'name.required' => 'El nombre de la categoría es obligatorio.',
+            'name.unique'   => 'Ya existe una categoría con ese nombre.',
+            'name.max'      => 'El nombre no puede superar los 100 caracteres.',
+            'slug.unique'   => 'Ya existe una categoría con ese slug.',
         ];
     }
 }
